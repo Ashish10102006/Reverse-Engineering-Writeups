@@ -1,0 +1,61 @@
+ShAPK1 by destructeur | Solution by Ashish Panda
+https://crackmes.one/crackme/5eea811d33c5d449d91ae870
+Difficulty: 2.0 | Language: Java | Format: Android APK
+Environment: Kali Linux, VirtualBox, JADX, Python 3
+
+The recovered password is Welcome_T0_4ndroid_World. The Python re-encryption
+check returned Verified: True, confirming the original comparison is satisfied.
+
+I opened ShAPK1.apk in JADX and located com.example.shapk1.MainActivity. The
+onCreate() method calls check(), which registers the Check button listener.
+The listener reads the password, passes its UTF-8 bytes into encrypt(),
+Base64-encodes the result and compares it with the stored secret.
+
+The encrypt() method reads R.string.key from the application resources.
+The important statement is:
+
+    bArr2[i] = (byte) (bArr[i] ^ bytes[i % length]);
+
+This is XOR with a repeating key. The modulo operator cycles through the key
+bytes. Base64 flag 2 is Android's NO_WRAP option. Base64 is encoding, not
+encryption.
+
+I extracted the resource files and located the two relevant strings:
+
+    jadx -d ~/Downloads/ShAPK1_out ~/Downloads/ShAPK1.apk
+    grep -RnE 'name="(key|secret)"' ~/Downloads/ShAPK1_out/resources
+
+The actual values are in resources/res/values/strings.xml, not the resource
+IDs in public.xml.
+
+key    = beginning
+secret = NQALCgEDDDEzUjpTBwocBgcDPTIIGwIK
+
+The original transformation is password -> XOR -> Base64. Reversing the
+order gives secret -> Base64 decode -> XOR -> password. Applying XOR twice
+with the same key cancels the transformation.
+
+First byte: 0x35 XOR 0x62 = 0x57 ('W').
+
+I wrote solve.py to load the strings.xml file, decode the secret and reverse
+the XOR operation. The core loop is:
+
+    data = base64.b64decode(secret)
+    password = ""
+    for i in range(len(data)):
+        password += chr(data[i] ^ key[i % len(key)])
+
+The decoded ciphertext contains 24 bytes. The repeating key is 9 bytes long.
+Executing python3 solve.py produced:
+
+    Password: Welcome_T0_4ndroid_World
+
+I re-encrypted the recovered value and checked the Base64 output against the
+original secret. The terminal displayed Verified: True.
+
+The supplied success.png records the extraction and mathematical verification.
+An Android emulator was not used, so no application UI success message was
+observed. The result verifies the exact password-checking algorithm.
+
+This challenge demonstrated static analysis, Java decompilation, resource
+extraction, repeating-key XOR, Base64 and Python-based verification.
