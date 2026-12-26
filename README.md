@@ -1,1 +1,70 @@
-# Reverse-Engineering-Writeups
+# Reverse Engineering Writeups
+
+A collection of reverse engineering challenges, technical write-ups, and practical analyses documenting my journey in cybersecurity and software reverse engineering.
+
+## About
+
+This repository focuses on understanding the internal working of compiled applications through static analysis, decompilation, algorithm analysis, and runtime verification.
+
+Each challenge is documented with its methodology, tools, code analysis, observations, and findings.
+
+## Objectives
+
+- Understand how compiled applications work internally.
+- Develop static and dynamic analysis skills.
+- Understand application logic and control flow.
+- Analyse algorithms, mathematical operations, and data transformations.
+- Improve analytical thinking and cybersecurity problem-solving skills.
+
+## Tools and Technologies
+
+| Tool | Purpose |
+|------|---------|
+| Kali Linux | Analysis environment |
+| JADX | Java decompilation and source code analysis |
+| Java | Application execution and algorithm analysis |
+| VirtualBox | Virtualised lab environment |
+
+## Challenge Index
+
+| No. | Challenge | Language | Difficulty | Status | Documentation |
+|-----|-----------|----------|------------|--------|---------------|
+| 01 | Crackme01 | Java | 1.0 | ✅ Completed | [Write-up](Java/Crackme01/README.md) |
+
+## Analysis Methodology
+
+1. Identify the application and file format.
+2. Examine the application using appropriate analysis tools.
+3. Identify relevant classes, methods, and functions.
+4. Analyse the program's control flow and algorithms.
+5. Verify the findings in a controlled environment.
+6. Document the methodology, observations, and results.
+
+## Concepts Covered
+
+- Reverse Engineering
+- Static Analysis
+- Runtime Verification
+- Java Bytecode Decompilation
+- Control Flow Analysis
+- Bitwise Operations
+- Recursion and Permutations
+- Algorithm Analysis
+- Matrix Operations
+
+## Challenge Platform
+
+- [Crackmes.one](https://crackmes.one/)
+
+## Disclaimer
+
+All challenges documented in this repository are intended for educational purposes and are obtained from platforms designed for reverse engineering practice. Original challenge authors retain ownership of their respective applications.
+
+## Author
+
+**Ashish Panda**
+
+B.Tech Computer Science and Engineering (Cybersecurity)  
+ITER, SOA University
+
+Cybersecurity | Networking | Security Engineering | Automation
