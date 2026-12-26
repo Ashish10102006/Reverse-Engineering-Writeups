@@ -4,7 +4,7 @@ A collection of reverse engineering challenges, technical write-ups, and practic
 
 ## About
 
-This repository focuses on understanding the internal working of compiled applications through static analysis, decompilation, algorithm analysis, and runtime verification.
+This repository focuses on understanding the internal working of compiled applications through static analysis, decompilation, algorithm analysis, and verification.
 
 Each challenge is documented with its methodology, tools, code analysis, observations, and findings.
 
@@ -21,23 +21,25 @@ Each challenge is documented with its methodology, tools, code analysis, observa
 | Tool | Purpose |
 |------|---------|
 | Kali Linux | Analysis environment |
-| JADX | Java decompilation and source code analysis |
+| JADX | Java and Android APK decompilation and source code analysis |
 | Java | Application execution and algorithm analysis |
+| Python | Algorithm reversal, data decoding, and solution verification |
 | VirtualBox | Virtualised lab environment |
 
 ## Challenge Index
 
 | No. | Challenge | Language | Difficulty | Status | Documentation |
 |-----|-----------|----------|------------|--------|---------------|
-| 01 | Crackme01 | Java | 1.0 | ✅ Completed | [Write-up](Java/Crackme01/README.md) |
+| 01 | Crackme01 | Java | 1.0 | ✅ Completed | [Write-up](Crackme01-Portfolio/README.md) |
+| 02 | ShAPK1 | Java | 2.0 | ✅ Statically verified | [Write-up](ShAPK1-Portfolio/README.md) |
 
 ## Analysis Methodology
 
 1. Identify the application and file format.
 2. Examine the application using appropriate analysis tools.
-3. Identify relevant classes, methods, and functions.
+3. Identify relevant classes, methods, functions, and resources.
 4. Analyse the program's control flow and algorithms.
-5. Verify the findings in a controlled environment.
+5. Reverse the relevant transformations and verify findings in a controlled environment.
 6. Document the methodology, observations, and results.
 
 ## Concepts Covered
@@ -46,11 +48,16 @@ Each challenge is documented with its methodology, tools, code analysis, observa
 - Static Analysis
 - Runtime Verification
 - Java Bytecode Decompilation
+- Android APK Analysis
+- Android Resource Extraction
 - Control Flow Analysis
 - Bitwise Operations
 - Recursion and Permutations
 - Algorithm Analysis
 - Matrix Operations
+- Repeating-Key XOR Encryption and Decryption
+- Base64 Encoding and Decoding
+- Python Scripting and Mathematical Verification
 
 ## Challenge Platform
 
