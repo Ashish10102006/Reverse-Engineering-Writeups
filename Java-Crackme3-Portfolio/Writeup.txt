@@ -1,0 +1,55 @@
+JAVA_CRACKME_3 - JAVA REVERSE ENGINEERING
+Ashish Panda | Difficulty 5.0 | Author: warsaw
+Platform: Crackmes.one | Kali Linux / VirtualBox / JADX / javap / Python
+
+OBJECTIVE
+Recover a valid serial for the original crackme3.jar without patching it.
+
+ANALYSIS
+The JAR contains CON.class, a heavily obfuscated class with a single
+main method. javap reveals a long, misleading string used in field names,
+22 exception-table entries, and jsr/ret and monitor-based control flow.
+The initial test fails on modern Java with ClassFormatError.
+
+Use only in an isolated practice VM:
+    java -Xverify:none -jar crackme3.jar test
+Expected: Incorrect!
+The deprecated JVM option changes verification for the process, not the JAR.
+
+The guided raw-bytecode trace recovered the first 89 constant words used
+in the multiplication. Input digits are packed into 16-bit words, and
+the multiplication stage combines the serial integer S with a constant C.
+The output also includes a fixed term D:
+    D = pack("Incorrect!") + pack("Correct!") + 5 + 0x49
+
+The two subnormal double checks correspond to integer significands:
+    A = 0x0007FFFFFFFFFF7F
+    B = 0x0007FFFFFFFFFF75
+
+The reduced condition is (C*S + D) mod A = 0 and (C*S + D) mod B = 0.
+A and B are coprime, so their product M can be used as a modulus.
+Since gcd(C, M) = 1, the serial follows from a modular inverse:
+    S = (-D * pow(C, -1, M)) % M
+
+REVERSING THE TRANSFORMATION
+    S (hex): 252d768ee58e52877c44cd7ee7
+    16-bit words: 7ee7 44cd 877c 8e52 8ee5 2d76 0025
+    Recovered key: 7ee744cd877c8e528ee52d760025
+
+Run python3 solve.py to reproduce the calculation and check both moduli.
+The script requires Python 3.8+ and no external packages.
+
+RUNTIME VERIFICATION
+    java -Xverify:none -jar crackme3.jar 7ee744cd877c8e528ee52d760025
+
+Observed: Correct!
+
+The supplied success.png documents both the failed test and the accepted
+serial on Kali Linux on 27 December 2026. The original JAR was not patched.
+
+REFERENCE
+ReWolf, "Solving warsaw's Java Crackme 3" (2014):
+https://blog.rewolf.pl/blog/?p=856
+The mathematical reduction was informed by that write-up and guided
+bytecode tracing; actual runtime verification was performed by Ashish.
+This documentation was prepared with AI assistance for educational use.
