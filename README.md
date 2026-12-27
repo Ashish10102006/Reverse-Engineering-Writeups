@@ -4,7 +4,7 @@ A collection of reverse engineering challenges, technical write-ups, and practic
 
 ## About
 
-This repository focuses on understanding the internal working of compiled applications through static analysis, decompilation, bytecode analysis, algorithm analysis, and verification.
+This repository focuses on understanding the internal working of compiled applications through static analysis, decompilation, algorithm analysis, and verification.
 
 Each challenge is documented with its methodology, tools, code analysis, observations, and findings.
 
@@ -14,7 +14,6 @@ Each challenge is documented with its methodology, tools, code analysis, observa
 - Develop static and dynamic analysis skills.
 - Understand application logic and control flow.
 - Analyse algorithms, mathematical operations, and data transformations.
-- Understand software protection and obfuscation techniques.
 - Improve analytical thinking and cybersecurity problem-solving skills.
 
 ## Tools and Technologies
@@ -23,9 +22,9 @@ Each challenge is documented with its methodology, tools, code analysis, observa
 |------|---------|
 | Kali Linux | Analysis environment |
 | JADX | Java and Android APK decompilation and source code analysis |
-| javap | JVM bytecode disassembly and method signature analysis |
 | Java | Application execution and algorithm analysis |
-| Python | Algorithm reversal, data decoding, RNG state recovery, and solution verification |
+| Python | Algorithm reversal, data decoding, mathematical analysis, and solution verification |
+| javap | JVM bytecode disassembly and method signature analysis |
 | VirtualBox | Virtualised lab environment |
 
 ## Challenge Index
@@ -36,16 +35,16 @@ Each challenge is documented with its methodology, tools, code analysis, observa
 | 02 | ShAPK1 | Java | 2.0 | ✅ Statically verified | [Write-up](ShAPK1-Portfolio/README.md) |
 | 03 | Roulette Simulator | Java | 3.0 | ✅ Completed | [Write-up](Roulette-Simulator-Portfolio/README.md) |
 | 04 | Trust Nobody | Java | 4.0 | ✅ Completed | [Write-up](Trust-Nobody-Portfolio/README.md) |
+| 05 | java_crackme_3 | Java | 5.0 | ✅ Completed | [Write-up](Java-Crackme3-Portfolio/README.md) |
 
 ## Analysis Methodology
 
 1. Identify the application and file format.
 2. Examine the application using appropriate analysis tools.
 3. Identify relevant classes, methods, functions, and resources.
-4. Analyse the program's control flow, bytecode, and algorithms.
-5. Reverse the relevant transformations and recover valid inputs.
-6. Verify the findings in a controlled environment.
-7. Document the methodology, observations, and results.
+4. Analyse the program's control flow and algorithms.
+5. Reverse the relevant transformations and verify findings in a controlled environment.
+6. Document the methodology, observations, and results.
 
 ## Concepts Covered
 
@@ -53,7 +52,6 @@ Each challenge is documented with its methodology, tools, code analysis, observa
 - Static Analysis
 - Runtime Verification
 - Java Bytecode Decompilation
-- JVM Bytecode Disassembly
 - Android APK Analysis
 - Android Resource Extraction
 - Control Flow Analysis
@@ -69,12 +67,19 @@ Each challenge is documented with its methodology, tools, code analysis, observa
 - Seed and State Recovery
 - Brute-Force Candidate Elimination
 - Signed 32-bit Integer Overflow
+- JVM Bytecode Disassembly
 - JVM Operand Stack Analysis
 - Java Method Descriptors and Overloading
 - Custom CharSequence Implementations
-- BigInteger Operations and Immutability
+- BigInteger Immutability
 - Hexadecimal and Decimal Conversion
-- Code Obfuscation and Decompiler Cross-Verification
+- Code Obfuscation and Anti-Disassembly
+- Exception-Based Control Flow
+- Multi-Precision Integer Arithmetic
+- 16-bit Word Packing
+- IEEE 754 Floating-Point Representation
+- Modular Arithmetic
+- Modular Multiplicative Inverse
 
 ## Challenge Platform
 
@@ -82,7 +87,9 @@ Each challenge is documented with its methodology, tools, code analysis, observa
 
 ## Disclaimer
 
-All challenges documented in this repository are intended for educational purposes and are obtained from platforms designed for reverse engineering practice. Original challenge authors retain ownership of their respective applications.
+All challenges documented in this repository are intended for educational purposes and are obtained from platforms designed for reverse engineering practice.
+
+Original challenge authors retain ownership of their respective applications. External references and guided assistance are acknowledged in the individual write-ups.
 
 ## Author
 
