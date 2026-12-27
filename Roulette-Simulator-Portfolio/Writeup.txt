@@ -1,0 +1,62 @@
+ROULETTE SIMULATOR - JAVA REVERSE ENGINEERING
+Ashish Panda | Difficulty 3.0 | RodrigoTeixeira
+Platform: Crackmes.one | Kali Linux / VirtualBox / JADX / Java / Python
+Challenge ID: 693c48822d267f28f69b8518
+
+OBJECTIVE
+The Java simulator starts with 100 virtual money units. A negative signed
+balance triggers its congratulations message. A balance of zero does not.
+
+ANALYSIS
+The downloaded main.class declares Main, so I renamed it Main.class
+and launched java Main. I examined the original bytecode with JADX.
+The constructor starts the balance at 100, validates a positive bet
+no greater than the balance, and calls rand() per accepted bet.
+
+Seed initialization: ((int) System.nanoTime()) & 65535.
+This preserves 16 bits: 65,536 possible initial seeds.
+The Xorshift update is:
+    s ^= (s << 7) & 65535
+    s ^= s >> 9
+    s ^= (s << 8) & 65535
+If s % 37 < 18 the bet is added; otherwise it is subtracted.
+For this state range Python's >> is equivalent to Java's >>>.
+
+SEED RECOVERY
+I manually entered 1 and recorded each displayed balance. An increase
+means a win, a decrease a loss. The offline calculation tests all
+possible initial seeds, discarding candidates that disagree with any
+observed outcome. After round 1: 33,649 candidates. After round 10: 54.
+After round 16: one candidate, initial seed 63100.
+After 82 observations: balance 72, current RNG state 39215.
+
+PREDICTION
+The next states and residues are:
+    Round  State  Mod37  Result  Bet  Balance
+       83  42664      3  W        72      144
+       84   9169     30  L         1      143
+       85  65332     27  L         1      142
+       86  25350      5  W       142      284
+The offline plan selects the full virtual balance for predicted wins
+and 1 for predicted losses. Bet size does not affect the RNG transition.
+I recalculated from the actual balance when manual inputs differed.
+
+INTEGER OVERFLOW
+The last accepted bet was 1189383840, with the same current balance.
+The mathematical result, 2378767680, is greater than Integer.MAX_VALUE
+(2147483647). Signed 32-bit addition wraps modulo 2^32:
+    2378767680 - 4294967296 = -1916199616
+
+RUNTIME VERIFICATION
+    Money: 1189383840
+    Enter bet: 1189383840
+    Money: -1916199616
+    Congratulations, you solved the crackme!
+
+The original success screenshot is included as success.png.
+Run python3 solve.py --demo to reproduce the seed and predicted final
+sequence from the round-129 checkpoint. The solver's interactive mode
+is only an offline calculator; enter all Java inputs manually.
+The original class was not modified, recompiled or redistributed.
+No clock manipulation, memory inspection or automated input was used.
+This exercise concerns virtual units in an educational challenge only.
