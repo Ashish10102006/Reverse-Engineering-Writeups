@@ -1,0 +1,54 @@
+TRUST NOBODY - JAVA REVERSE ENGINEERING
+Ashish Panda | Difficulty 4.0 | Author: noverify
+Platform: Crackmes.one | Kali Linux / VirtualBox / JADX / javap / Python
+
+OBJECTIVE
+Recover a valid 16-character hexadecimal input for noverify's crackme 4
+without changing the original JAR.
+
+ANALYSIS
+I decompiled the JAR with JADX. The relevant classes are
+me.nov.crackme.CrackMe4, me.nov.crackme.AuthKey and iava.lang.String.
+The custom String class wraps java.lang.String and implements CharSequence.
+
+I disassembled the original classes using:
+javap -p -c -s -classpath "noverify's crackme 4.jar" me.nov.crackme.CrackMe4 me.nov.crackme.AuthKey iava.lang.String
+
+The entry point main(java.lang.String[]) reverses the input characters
+and creates a BigInteger. Its first XOR is misleading: at bytecode
+offset 49, pop discards the returned object. BigInteger is immutable.
+The retained reversed value is converted to hex and passed in the
+custom String wrapper to main(iava.lang.String[]).
+
+The validator reads the wrapped characters via StringBuilder(CharSequence).
+It parses the reversed hex, XORs the number with 0xCAFEBABE (offsets
+73-83), converts the result to a decimal string and calls AuthKey.valueOf.
+
+The normal Enum.valueOf call cannot match the hexadecimal-looking enum
+names to that decimal string. In its catch path, AuthKey compares the
+input against the special decimal target 15542048963542891100.
+A match constructs an AuthKey named bcc35187ae96dcad.
+
+REVERSING THE TRANSFORMATION
+XOR is self-inverse. Undo the effective XOR, then reverse the hex string:
+    Target decimal:   15542048963542891100
+    Target hex:       d7b0732fe1b3ba5c
+    XOR 0xCAFEBABE:   d7b0732f2b4d00e2
+    Reversed key:     2e00d4b2f2370b7d
+
+Python:
+    target = 15542048963542891100
+    key = format(target ^ 0xCAFEBABE, "x")[::-1]
+    assert int(key[::-1], 16) ^ 0xCAFEBABE == target
+    print(key)
+
+Run python3 solve.py for an offline reproduction.
+
+RUNTIME VERIFICATION
+java -cp "noverify's crackme 4.jar" me.nov.crackme.CrackMe4 2e00d4b2f2370b7d
+
+Welcome user bcc35187ae96dcad! You were successfully logged in!
+Tell me if you liked it at twitter: @graxcoding
+
+The supplied success.png shows this output on Kali Linux.
+The original JAR was not modified or redistributed.
